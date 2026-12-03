@@ -10,6 +10,13 @@ describe('Utils:parseTime', () => {
     expect(parseTime((d + ''))).toBe('2018-07-13 17:54:01')
   })
 
+  it('preserves ISO timestamps with UTC and explicit offsets', () => {
+    const instant = new Date('2024-05-12T10:20:30.000Z')
+    expect(parseTime('2024-05-12T10:20:30.000Z')).toBe(parseTime(instant))
+    expect(parseTime('2024-05-12T05:20:30-05:00')).toBe(parseTime(instant))
+    expect(parseTime('2024-05-12T18:20:30+08:00')).toBe(parseTime(instant))
+  })
+
   it('ten digits timestamp', () => {
     expect(parseTime((d / 1000).toFixed(0))).toBe('2018-07-13 17:54:01')
   })
