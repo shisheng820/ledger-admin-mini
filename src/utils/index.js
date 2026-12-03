@@ -21,7 +21,8 @@ export function parseTime(time, cFormat) {
       if ((/^[0-9]+$/.test(time))) {
         // support "1548221490638"
         time = parseInt(time)
-      } else {
+      } else if (/^\d{4}-\d{2}-\d{2}(?:$|\s)/.test(time)) {
+        // Keep ISO timestamps and timezone offsets intact.
         // support safari
         // https://stackoverflow.com/questions/4310953/invalid-date-in-safari
         time = time.replace(new RegExp(/-/gm), '/')
